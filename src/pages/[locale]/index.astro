@@ -1,38 +1,11 @@
 ---
-// src/pages/[locale]/index.astro
-// Generates the localized homepage(s) — currently /ar/. English lives at
-// src/pages/index.astro. Every section reads its own locale from the URL,
-// so no props need threading.
-import Layout from '../../layouts/Layout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Hero from '../../components/Hero.astro';
-import Services from '../../components/Services.astro';
-import Products from '../../components/Products.astro';
-import About from '../../components/About.astro';
-import Contact from '../../components/Contact.astro';
-import Footer from '../../components/Footer.astro';
-import { languages, defaultLang } from '../../i18n/ui';
+// Localized homepages (/ar/, /ms/). English lives at src/pages/index.astro.
+// All three share the same design; only the content file differs.
 import { homepage } from '../../lib/homepage';
 
 export function getStaticPaths() {
-  // Every non-default locale defined in ui.ts gets a localized homepage.
-  // Add a locale there and it builds here automatically.
-  return Object.keys(languages)
-    .filter((locale) => locale !== defaultLang)
-    .map((locale) => ({ params: { locale } }));
+  return (['ar', 'ms'] as const).map((locale) => ({ params: { locale } }));
 }
-const arabicPage = Astro.params.locale === 'ar' ? homepage('ar') : null;
+const page = homepage(Astro.params.locale as 'ar' | 'ms');
 ---
-
-{arabicPage ? <Fragment set:html={arabicPage} /> : <Layout>
-  <span id="top"></span>
-  <Navbar />
-  <main id="main">
-    <Hero />
-    <Services />
-    <Products />
-    <About />
-    <Contact />
-  </main>
-  <Footer />
-</Layout>}
+<Fragment set:html={page} />
