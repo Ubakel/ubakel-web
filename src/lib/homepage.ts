@@ -1,15 +1,20 @@
 import english from '../../public/design-review/index.html?raw';
 import arabic from '../content/homepage-ar.html?raw';
+import malay from '../content/homepage-ms.html?raw';
 import { site } from '../data/site';
 
-export function homepage(locale: 'en' | 'ar') {
+export function homepage(locale: 'en' | 'ar' | 'ms') {
   const ar = locale === 'ar';
-  const title = ar ? 'UBAKEL — ذكاء اصطناعي وأتمتة على مقاس عملك' : 'UBAKEL — Custom AI, Automation & Integrations';
-  const description = ar ? 'نبني وكلاء ذكاء اصطناعي وحلول أتمتة وتكامل مخصّصة لطريقة عمل شركتك.' : 'Custom AI agents, automations and integrations built around your business workflow.';
-  const url = ar ? 'https://ubakel.com/ar/' : 'https://ubakel.com/';
+  const ms = locale === 'ms';
+  const title = ar ? 'UBAKEL — ذكاء اصطناعي وأتمتة على مقاس عملك' : ms ? 'UBAKEL — AI, Automasi & Integrasi Khusus' : 'UBAKEL — Custom AI, Automation & Integrations';
+  const description = ar ? 'نبني وكلاء ذكاء اصطناعي وحلول أتمتة وتكامل مخصّصة لطريقة عمل شركتك.' : ms ? 'Ejen AI, automasi dan integrasi khusus yang dibina mengikut aliran kerja perniagaan anda.' : 'Custom AI agents, automations and integrations built around your business workflow.';
+  const url = ar ? 'https://ubakel.com/ar/' : ms ? 'https://ubakel.com/ms/' : 'https://ubakel.com/';
   const labels = ar ? {
     close: 'إغلاق نموذج التواصل', kicker: 'لنبدأ بإجراء واحد', title: 'ما الذي يشغل<br>وقت فريقك؟', intro: 'أخبرنا بما يتكرر أو يتعطّل في عملك. سنراجع طلبك ونتواصل معك لمناقشة الخطوة التالية.',
     name: 'الاسم الكامل', email: 'البريد الإلكتروني للعمل', business: 'اسم الشركة', phone: 'رقم واتساب (اختياري)', workflow: 'ما الذي تود تحسينه أو أتمتته؟', placeholder: 'نقضي وقتًا طويلًا في…', submit: 'اطلب مراجعة أولية مجانية', sending: 'جارٍ إرسال الطلب…', success: 'وصل طلبك. شكرًا لك! سنتواصل معك قريبًا لمناقشة طريقة عملك.', error: 'تعذّر إرسال الطلب. حاول مرة أخرى، أو تواصل معنا عبر البريد الإلكتروني.', invalid: 'يرجى تعبئة هذا الحقل.', note: 'يُرسل هذا النموذج طلبك إلى فريق UBAKEL عبر البريد الإلكتروني.', direct: 'للتواصل مباشرةً:',
+  } : ms ? {
+    close: 'Tutup borang hubungan', kicker: 'MULAKAN DENGAN SATU ALIRAN KERJA', title: 'Apa yang membuat<br>pasukan anda sibuk?', intro: 'Beritahu kami apa yang berulang atau tersekat. Kami akan semak permintaan anda dan hubungi anda untuk membincangkan langkah seterusnya.',
+    name: 'Nama penuh', email: 'E-mel kerja', business: 'Syarikat', phone: 'Nombor WhatsApp (pilihan)', workflow: 'Apa yang anda ingin tambah baik atau automasikan?', placeholder: 'Kami banyak menghabiskan masa untuk…', submit: 'Mohon audit awal aliran kerja percuma', sending: 'Menghantar permintaan anda…', success: 'Permintaan anda telah diterima. Terima kasih! Kami akan hubungi anda untuk membincangkan aliran kerja anda.', error: 'Permintaan anda tidak dapat dihantar. Sila cuba lagi, atau hubungi kami melalui e-mel.', invalid: 'Sila isi ruangan ini.', note: 'Borang ini menghantar pertanyaan anda kepada pasukan UBAKEL melalui e-mel.', direct: 'Hubungi kami terus:',
   } : {
     close: 'Close contact form', kicker: 'START WITH ONE WORKFLOW', title: 'What’s keeping<br>your team busy?', intro: 'Tell us what repeats or gets stuck. We’ll review your request and get in touch to discuss the next step.',
     name: 'Full name', email: 'Work email', business: 'Company', phone: 'WhatsApp number (optional)', workflow: 'What would you like to improve or automate?', placeholder: 'We spend a lot of time on…', submit: 'Request a free initial workflow audit', sending: 'Sending your request…', success: 'Your request has been received. Thank you! We’ll be in touch to discuss your workflow.', error: 'We couldn’t send your request. Please try again, or contact us by email.', invalid: 'Please complete this field.', note: 'This form sends your enquiry to the UBAKEL team by email.', direct: 'Contact us directly:',
@@ -23,16 +28,16 @@ export function homepage(locale: 'en' | 'ar') {
       <label>${labels.workflow}<textarea id="workflow" name="message" placeholder="${labels.placeholder}" required rows="3" maxlength="2000"></textarea></label>
       <button type="submit" class="button dark"><span id="submit-label">${labels.submit}</span><span aria-hidden="true">↗</span></button><p class="form-note">${labels.note} ${labels.direct} <a href="mailto:info@ubakel.com" dir="ltr">info@ubakel.com</a></p><p id="form-status" role="status" hidden></p>
     </form></dialog>`;
-  const metadata = `<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="https://ubakel.com/"><link rel="alternate" hreflang="ar" href="https://ubakel.com/ar/"><link rel="alternate" hreflang="ms" href="https://ubakel.com/ms/"><link rel="alternate" hreflang="x-default" href="https://ubakel.com/"><meta property="og:site_name" content="UBAKEL"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${description}"><meta property="og:image" content="https://ubakel.com/og-image.jpg"><meta property="og:locale" content="${ar ? 'ar_AR' : 'en_US'}"><meta name="twitter:card" content="summary_large_image">${ar ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">' : ''}`;
-  const languageLinks = `<a href="/" lang="en" data-lang="en"${ar ? '' : ' aria-current="page"'}>English</a><a href="/ar/" lang="ar" data-lang="ar"${ar ? ' aria-current="page"' : ''}>العربية</a><a href="/ms/" lang="ms" data-lang="ms">Bahasa Melayu</a>`;
-  return (ar ? arabic : english)
+  const metadata = `<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="https://ubakel.com/"><link rel="alternate" hreflang="ar" href="https://ubakel.com/ar/"><link rel="alternate" hreflang="ms" href="https://ubakel.com/ms/"><link rel="alternate" hreflang="x-default" href="https://ubakel.com/"><meta property="og:site_name" content="UBAKEL"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${description}"><meta property="og:image" content="https://ubakel.com/og-image.jpg"><meta property="og:locale" content="${ar ? 'ar_AR' : ms ? 'ms_MY' : 'en_US'}"><meta name="twitter:card" content="summary_large_image">${ar ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">' : ''}`;
+  const languageLinks = `<a href="/" lang="en" data-lang="en"${ar || ms ? '' : ' aria-current="page"'}>English</a><a href="/ar/" lang="ar" data-lang="ar"${ar ? ' aria-current="page"' : ''}>العربية</a><a href="/ms/" lang="ms" data-lang="ms"${ms ? ' aria-current="page"' : ''}>Bahasa Melayu</a>`;
+  return (ar ? arabic : ms ? malay : english)
     .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
     .replace('<meta name="robots" content="noindex, nofollow">', metadata)
     .replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="/design-review/style.css"><link rel="stylesheet" href="/homepage.css">')
     .replace('src="app.js"', 'src="/homepage.js"')
     .replaceAll('assets/', '/design-review/assets/')
     .replace(/<dialog id="contact-dialog"[\s\S]*?<\/dialog>/, contact)
-    .replace('</main>', `<noscript><p style="padding:24px;text-align:center"><a href="/contact/">${ar ? 'أرسل طلبك عبر نموذج التواصل' : 'Send your enquiry through the contact form'}</a></p></noscript></main>`)
-    .replace('<div class="header-actions">', `<div class="header-actions"><details class="language-menu"><summary aria-label="${ar ? 'تغيير اللغة' : 'Change language'}">${ar ? 'ع' : 'EN'}</summary><nav aria-label="${ar ? 'اللغة' : 'Language'}">${languageLinks}</nav></details>`)
-    .replace('</footer>', `<nav class="languages" aria-label="${ar ? 'اللغة' : 'Language'}">${languageLinks}</nav></footer>`);
+    .replace('</main>', `<noscript><p style="padding:24px;text-align:center"><a href="/contact/">${ar ? 'أرسل طلبك عبر نموذج التواصل' : ms ? 'Hantar pertanyaan anda melalui borang hubungan' : 'Send your enquiry through the contact form'}</a></p></noscript></main>`)
+    .replace('<div class="header-actions">', `<div class="header-actions"><details class="language-menu"><summary aria-label="${ar ? 'تغيير اللغة' : ms ? 'Tukar bahasa' : 'Change language'}">${ar ? 'ع' : ms ? 'BM' : 'EN'}</summary><nav aria-label="${ar ? 'اللغة' : ms ? 'Bahasa' : 'Language'}">${languageLinks}</nav></details>`)
+    .replace('</footer>', `<nav class="languages" aria-label="${ar ? 'اللغة' : ms ? 'Bahasa' : 'Language'}">${languageLinks}</nav></footer>`);
 }
